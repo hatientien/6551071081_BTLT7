@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Đăng Ký và Kiểm Tra Dữ Liệu</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+    $(document).ready(function() {
+        
+        // --- KHAI BÁO CÁC HÀM KIỂM TRA ĐỊNH DẠNG ---
+
+        function validateEmail(email) {
+            if (email.length === 0) return false;
+            const parts = email.split('@');
+            if (parts.length !== 2) return false;
+
+            const account = parts[0];
+            const domain = parts[1];
+            const generalRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!generalRegex.test(email)) return false;
+
+            // Quy tắc 1: Account (trước @) có nhiều nhất 1 dấu chấm
+            if (account.split('.').length > 2) {
+                 return false;
+            }
+
+            // Quy tắc 2: Domain (sau @) phải có ít nhất 1 dấu chấm
+            if (domain.indexOf('.') === -1) {
+                 return false;
+            }
+
+            return true;
+        }
+
+        function validateBirthday(dateString) {
+            if (dateString.length === 0) return false;
+            const parts = dateString.split(/[-\/]/);
+            if (parts.length !== 3) return false;
+
+            const month = parseInt(parts[0], 10);
+            const day = parseInt(parts[1], 10);
+            const year = parseInt(parts[2], 10);
+
+            if (isNaN(month) || isNaN(day) || isNaN(year) || parts[2].length !== 4) return false;
+            if (month < 1 || month > 12) return false;
+
+            const currentYear = new Date().getFullYear();
+            if (year >= currentYear || year < 1900) return false;
+
+            const date = new Date(year, month - 1, day);
+            if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+                 return false;
+            }
+
+            return true;
+        }
+        $("#clearBtn").click(function() {
+            $("#registrationForm")[0].reset();
+            $(".error").hide(); 
+        });
+
+        $("#finishedBtn").click(function(e) {
+            e.preventDefault(); 
+            let isValid = true;
+            $(".error").hide(); 
+
+            if ($("#name").val().trim() === "") { $("#error-name").show(); isValid = false; }
+
+            if (!$("input[name='sex']:checked").val()) { $("#error-sex").show(); isValid = false; }
+
+            const emailVal = $("#email").val().trim();
+            if (!validateEmail(emailVal)) { $("#error-email").show(); isValid = false; }
+
+            const birthdayVal = $("#birthday").val().trim();
+            if (!validateBirthday(birthdayVal)) { $("#error-birthday").show(); isValid = false; }
+        
+            if ($("#city").val().trim() === "") { $("#error-city").show(); isValid = false; }
+
+            if ($("#region").val() === "") { $("#error-region").show(); isValid = false; }
+            
+            const zipCodeVal = $("#zipcode").val().trim();
+            const zipCodeRegex = /^\d{5}$/; 
+            if (!zipCodeRegex.test(zipCodeVal)) { $("#error-zipcode").show(); isValid = false; }
+
+            if (isValid) {
+                alert("Đăng ký thành công! Dữ liệu hợp lệ.");
+            } else {
+                alert("Vui lòng kiểm tra lại thông tin. Có lỗi trong form.");
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Personal Information</h2>
+        <form id="registrationForm">
+            
+            <div class="form-group">
+                <label for="name">Enter name<span class="required">*</span>:</label>
+                <input type="text" id="name" name="name">
+            </div>
+            <div id="error-name" class="error">Tên không được để trống.</div>
+
+            <div class="form-group">
+                <label>Sex<span class="required">*</span>:</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="sex" value="Male"> <label for="male" style="display: inline; width: auto; font-weight: normal;">Male</label>
+                    <input type="radio" id="female" name="sex" value="Female"> <label for="female" style="display: inline; width: auto; font-weight: normal;">Female</label>
+                </div>
+            </div>
+            <div id="error-sex" class="error">Vui lòng chọn giới tính.</div>
+
+            <div class="form-group">
+                <label for="email">Enter email address<span class="required">*</span>:</label>
+                <input type="text" id="email" name="email">
+            </div>
+            <div id="error-email" class="error">Email không hợp lệ (cấu trúc account.@.domain).</div>
+
+            <div class="form-group">
+                <label for="birthday">Enter birthday (MM/DD/YYYY)<span class="required">*</span>:</label>
+                <input type="text" id="birthday" name="birthday" placeholder="MM/DD/YYYY hoặc MM-DD-YYYY">
+            </div>
+            <div id="error-birthday" class="error">Ngày sinh không hợp lệ hoặc năm lớn hơn năm hiện tại.</div>
+
+            <div class="form-group">
+                <label for="street">Enter street address (line 1):</label>
+                <input type="text" id="street" name="street">
+            </div>
+
+            <div class="form-group">
+                <label for="city">Enter city<span class="required">*</span>:</label>
+                <input type="text" id="city" name="city">
+            </div>
+            <div id="error-city" class="error">Thành phố không được để trống.</div>
+
+            <div class="form-group">
+                <label for="region">Select a region<span class="required">*</span>:</label>
+                <select id="region" name="region">
+                    <option value="">-- Chọn Vùng --</option>
+                    <option value="Region_A">Bắc</option>
+                    <option value="Region_B">Trung</option>
+                    <option value="Region_C">Nam</option>
+                </select>
+            </div>
+            <div id="error-region" class="error">Vui lòng chọn vùng.</div>
+
+            <div class="form-group">
+                <label for="zipcode">Enter 5-digit ZIP code<span class="required">*</span>:</label>
+                <input type="text" id="zipcode" name="zipcode" maxlength="5">
+            </div>
+            <div id="error-zipcode" class="error">Zip code phải có đúng 5 số.</div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="button" id="finishedBtn">Finished</button>
+                <button type="button" id="clearBtn">Clear</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Insert row in a table - jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <table id="sampleTable" border="1" cellpadding="5">
+        <tr><td>Row1 cell1</td><td>Row1 cell2</td></tr>
+        <tr><td>Row2 cell1</td><td>Row2 cell2</td></tr>
+    </table>
+    <br>
+    <input type="button" id="insertRow" value="Insert Row (jQuery)">
+    <script>
+        $(document).ready(function () {
+            $("#insertRow").click(function () {
+                var rowCount = $("#sampleTable tr").length + 1;
+                $("#sampleTable").append("<tr><td>Row" + rowCount + " cell1</td><td>Row" + rowCount + " cell2</td></tr>"
+                );
+            });
+        });
+    </script>
+</body>
+</html>

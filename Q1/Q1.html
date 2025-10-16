@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset=utf-8 />
+    <title>JS DOM paragraph style</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <p id='text'>JavaScript Exercises - w3resource</p>
+    <div>
+        <button id="jsstyle" onclick="js_style()">Style(DOM)</button>
+        <button id="jqstyle" >style(jquery)</button>
+    </div>
+    <script>
+        function js_style(){
+            var p = document.getElementById("text")
+            p.style.fontSize="30px";
+            p.style.fontFamily="Courier New";
+            p.style.color="green";
+        }
+        
+        $(document).ready(function(){
+            $("#jqstyle").click(function(){
+                $("#text").css({
+                   "font-size": "28px",
+                    "font-family": "Verdana",
+                    "color": "red" 
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

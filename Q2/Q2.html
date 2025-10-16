@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset=utf-8 />
+<title>Return first and last name from a form</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js">
+</script>
+</head>
+<body>
+
+<form id="form2">
+First name: <input type="text" name="fname" value="Cristiano"><br>
+Last name: <input type="text" name="lname" value="Ronaldo"><br>
+<input type="submit" value="Submit(jquery)">
+</form>
+<script>
+    $(document).ready(function(){
+        $("#form2").submit(function(){
+            event.preventDefault();
+            var fname=$("#form2 input[name='fname']").val();
+            var lname=$("#form2 input[name='lname']").val();
+            alert("Ho va ten: "+fname+" "+lname+" (goat)");
+        });
+    });
+</script>
+</body>
+</html>
